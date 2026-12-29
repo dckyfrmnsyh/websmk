@@ -37,6 +37,7 @@ Sejak migrasi terakhir, seluruh data disimpan di **MySQL** (lokal memakai Larago
 │   ├── types.ts
 │   ├── App.tsx
 │   └── main.tsx
+├── sql/mysql_schema.sql       # Snapshot DDL MySQL, dibuat dari prisma/schema.prisma
 ├── sql/, supabase_*.sql, MIGRATE_TO_SUPABASE.md  # Arsip konfigurasi Supabase lama (tidak dipakai)
 ├── .env.example
 ├── package.json
@@ -88,12 +89,16 @@ ADMIN_NAME="Super Admin"
 
 > Ganti `JWT_SECRET` dan `ADMIN_PASSWORD` sebelum dipakai di produksi. `ADMIN_*` hanya dipakai saat membuat akun admin pertama (bila tabel `admin_users` masih kosong).
 
-### 5. Sinkronkan skema & seed data awal
+### 5. Buat tabel & seed data awal
+
+Cara yang disarankan adalah membuat tabel langsung dari skema Prisma:
 
 ```bash
 npm run db:push   # membuat/menyinkronkan tabel dari prisma/schema.prisma
 npm run migrate   # seed role, akun admin, menu, page sections, site settings, dan konten awal
 ```
+
+Jika ingin memakai phpMyAdmin/HeidiSQL, pilih database `smkn1_tana_tidung` lalu impor `sql/mysql_schema.sql`. File SQL ini membuat struktur tabel saja; jalankan `npm run migrate` setelahnya untuk mengisi data awal. `prisma/schema.prisma` tetap menjadi sumber skema utama.
 
 ### 6. Jalankan aplikasi
 
@@ -123,6 +128,7 @@ Buka `http://localhost:3000`. Halaman admin ada di `http://localhost:3000/admin`
 | `npm run lint` | Type-check TypeScript (`tsc --noEmit`) |
 | `npm run db:push` | Sinkronkan skema Prisma ke MySQL |
 | `npm run db:generate` | Generate Prisma Client |
+| `npm run db:schema:export` | Perbarui `sql/mysql_schema.sql` dari skema Prisma |
 | `npm run db:studio` | Buka Prisma Studio |
 | `npm run migrate` / `npm run seed` | Seed data awal (idempoten) |
 | `npm run admin:create -- <email> <password> "<Nama>" [role]` | Tambah akun admin baru (`super_admin` / `content_editor`) |

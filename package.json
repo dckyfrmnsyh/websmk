@@ -17,6 +17,7 @@
     "admin:create": "tsx scripts/create-admin.ts",
     "db:push": "prisma db push",
     "db:generate": "prisma generate",
+    "db:schema:export": "prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script --output sql/mysql_schema.sql",
     "db:studio": "prisma studio",
     "postinstall": "prisma generate"
   },
