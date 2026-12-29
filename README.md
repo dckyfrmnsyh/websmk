@@ -1,4 +1,4 @@
-# Portal SMK Negeri 1 Tana Tidung
+# websmk — Portal SMK Negeri 1 Tana Tidung
 
 Website resmi **SMK Negeri 1 Tana Tidung** dengan halaman publik (beranda, profil, visi & misi, program keahlian, SPMB, berita & artikel, FAQ) dan **Admin CMS** untuk mengelola seluruh konten.
 
