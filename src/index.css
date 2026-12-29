@@ -1,0 +1,144 @@
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --color-school-navy: #071d36;
+  --color-school-blue: #1263d6;
+  --color-school-sky: #eaf3ff;
+  --color-school-yellow: #ffc94a;
+  --color-school-orange: #f78c2b;
+}
+
+:root {
+  font-family: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  color: #14263d;
+  background: #f7f9fc;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 96px;
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button,
+a,
+input,
+textarea,
+select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: 3px solid rgba(18, 99, 214, 0.35);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #ffc94a;
+  color: #071d36;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: #edf2f8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #a9bad0;
+  border: 2px solid #edf2f8;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #1263d6;
+}
+
+@layer components {
+  .public-container {
+    @apply mx-auto w-full max-w-[1280px] px-5 sm:px-8 lg:px-10;
+  }
+
+  .public-eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#1263d6];
+  }
+
+  .public-eyebrow::before {
+    content: "";
+    @apply h-[2px] w-7 rounded-full bg-[#f78c2b];
+  }
+
+  .public-card {
+    @apply rounded-[28px] border border-slate-200/80 bg-white shadow-[0_12px_45px_-24px_rgba(7,29,54,0.22)];
+  }
+
+  .public-grid-pattern {
+    background-image:
+      linear-gradient(rgba(18, 99, 214, 0.055) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(18, 99, 214, 0.055) 1px, transparent 1px);
+    background-size: 38px 38px;
+  }
+}
+
+/* Keyframes fallback untuk kelas animasi lama & admin. */
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-left {
+  from { opacity: 0; transform: translateX(-24px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes scale-up {
+  from { opacity: 0; transform: scale(0.94); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes float-soft {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes slide-in {
+  from { opacity: 0; transform: translateX(16px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+@layer utilities {
+  .animate-fade-in { animation: fade-in 0.3s ease-out both; }
+  .animate-slide-left { animation: slide-left 0.5s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-scale-up { animation: scale-up 0.3s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .animate-float-soft { animation: float-soft 4s ease-in-out infinite; }
+  .animate-slide-in { animation: slide-in 0.25s cubic-bezier(0.22, 1, 0.36, 1) both; }
+  .text-balance { text-wrap: balance; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .animate-fade-in,
+  .animate-slide-left,
+  .animate-scale-up,
+  .animate-float-soft,
+  .animate-slide-in {
+    animation: none !important;
+  }
+}

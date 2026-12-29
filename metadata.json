@@ -1,0 +1,6 @@
+{
+  "name": "SMK Negeri 1 Tana Tidung",
+  "description": "Portal Resmi & Pendaftaran Siswa Baru (SPMB) SMK Negeri 1 Tana Tidung.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

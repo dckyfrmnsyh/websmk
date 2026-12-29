@@ -1,0 +1,279 @@
+// Prisma schema for SMK Negeri 1 Tana Tidung
+// Database: MySQL (Laragon / MySQL 8.x)
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Article {
+  id           String        @id @default(uuid()) @db.VarChar(64)
+  category     String        @db.VarChar(100)
+  date         String        @db.VarChar(100)
+  title        String        @db.Text
+  summary      String        @db.Text
+  content      String        @db.LongText
+  imageUrl     String?       @map("image_url") @db.Text
+  views        Int           @default(0)
+  likes        Int           @default(0)
+  status       String        @default("published") @db.VarChar(20)
+  publishedAt  DateTime      @default(now()) @map("published_at")
+  customFields Json?         @map("custom_fields")
+  createdAt    DateTime      @default(now()) @map("created_at")
+  articleLikes ArticleLike[]
+
+  @@index([createdAt])
+  @@index([status, publishedAt])
+  @@map("articles")
+}
+
+model ArticleLike {
+  id        String   @id @default(uuid()) @db.VarChar(64)
+  articleId String   @map("article_id") @db.VarChar(64)
+  deviceId  String   @map("device_id") @db.VarChar(191)
+  createdAt DateTime @default(now()) @map("created_at")
+  article   Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+
+  @@unique([articleId, deviceId])
+  @@index([articleId])
+  @@map("article_likes")
+}
+
+model Program {
+  id           String   @id @default(uuid()) @db.VarChar(64)
+  name         String   @db.VarChar(255)
+  slug         String   @db.VarChar(255)
+  tagline      String   @db.Text
+  desc         String   @db.Text
+  prospects    Json?
+  skills       Json?
+  features     Json?
+  color        String?  @db.VarChar(50)
+  lightBg      String?  @map("light_bg") @db.VarChar(100)
+  iconName     String?  @map("icon_name") @db.VarChar(100)
+  imgUrl       String?  @map("img_url") @db.Text
+  status       String   @default("published") @db.VarChar(20)
+  publishedAt  DateTime @default(now()) @map("published_at")
+  customFields Json?    @map("custom_fields")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@index([slug])
+  @@index([status, publishedAt])
+  @@map("programs")
+}
+
+model Faq {
+  id        String   @id @default(uuid()) @db.VarChar(64)
+  q         String   @db.Text
+  a         String   @db.LongText
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("faqs")
+}
+
+model NewsletterSubscriber {
+  id        String   @id @default(uuid()) @db.VarChar(64)
+  email     String   @unique @db.VarChar(191)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("newsletter_subscribers")
+}
+
+model HeroContent {
+  id                 String   @id @default(uuid()) @db.VarChar(64)
+  badgeText          String?  @map("badge_text") @db.Text
+  titleLine1         String?  @map("title_line1") @db.Text
+  titleLine2         String?  @map("title_line2") @db.Text
+  description        String?  @db.Text
+  ctaText            String?  @map("cta_text") @db.VarChar(191)
+  secondaryCtaText   String?  @map("secondary_cta_text") @db.VarChar(191)
+  accreditationGrade String?  @map("accreditation_grade") @db.VarChar(191)
+  accreditationLabel String?  @map("accreditation_label") @db.VarChar(191)
+  bgImageUrl         String?  @map("bg_image_url") @db.Text
+  floatingBadges     Json?    @map("floating_badges")
+  systemNotice       String?  @map("system_notice") @db.Text
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  @@map("hero_content")
+}
+
+model SchoolProfile {
+  id                  String   @id @default(uuid()) @db.VarChar(64)
+  badgeText           String?  @map("badge_text") @db.Text
+  title               String?  @db.Text
+  paragraphs          Json?
+  imageUrl            String?  @map("image_url") @db.Text
+  stats               Json?
+  benefits            Json?
+  videoProfileUrl     String?  @map("video_profile_url") @db.Text
+  moreInfoButtonText  String?  @map("more_info_button_text") @db.VarChar(191)
+  videoButtonText     String?  @map("video_button_text") @db.VarChar(191)
+  createdAt           DateTime @default(now()) @map("created_at")
+
+  @@map("school_profile")
+}
+
+model SpmbContent {
+  id                     String   @id @default(uuid()) @db.VarChar(64)
+  badgeText              String?  @map("badge_text") @db.Text
+  title                  String?  @db.Text
+  targetYear             String?  @map("target_year") @db.VarChar(100)
+  officialRegistrationUrl String? @map("official_registration_url") @db.Text
+  freeRegistrationLabel  String?  @map("free_registration_label") @db.Text
+  freeRegistrationValue  String?  @map("free_registration_value") @db.Text
+  description            String?  @db.Text
+  scheduleTitle          String?  @map("schedule_title") @db.Text
+  schedules              Json?
+  qrLabel                String?  @map("qr_label") @db.Text
+  qrSublabel             String?  @map("qr_sublabel") @db.Text
+  qrValue                String?  @map("qr_value") @db.Text
+  requirementsTitle      String?  @map("requirements_title") @db.Text
+  requirementsSubtitle   String?  @map("requirements_subtitle") @db.Text
+  documents              Json?
+  checkStatusLabel       String?  @map("check_status_label") @db.Text
+  checkStatusNotice      String?  @map("check_status_notice") @db.Text
+  createdAt              DateTime @default(now()) @map("created_at")
+
+  @@map("spmb_content")
+}
+
+model NewsContent {
+  id                        String   @id @default(uuid()) @db.VarChar(64)
+  badgeText                 String?  @map("badge_text") @db.Text
+  title                     String?  @db.Text
+  description               String?  @db.Text
+  newsletterTitle           String?  @map("newsletter_title") @db.Text
+  newsletterDescription     String?  @map("newsletter_description") @db.Text
+  newsletterPlaceholder     String?  @map("newsletter_placeholder") @db.Text
+  newsletterCta             String?  @map("newsletter_cta") @db.Text
+  newsletterSuccessMessage  String?  @map("newsletter_success_message") @db.Text
+  createdAt                 DateTime @default(now()) @map("created_at")
+
+  @@map("news_content")
+}
+
+model ContactContent {
+  id        String   @id @default(uuid()) @db.VarChar(64)
+  title     String?  @db.Text
+  address   String?  @db.Text
+  phone     String?  @db.Text
+  email     String?  @db.Text
+  socials   Json?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contact_content")
+}
+
+model SiteSetting {
+  id          String   @id @default(uuid()) @db.VarChar(64)
+  key         String   @unique @db.VarChar(191)
+  value       Json
+  label       String   @db.VarChar(255)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("site_settings")
+}
+
+model MenuItem {
+  id           String     @id @default(uuid()) @db.VarChar(64)
+  label        String     @db.VarChar(255)
+  url          String     @db.Text
+  icon         String?    @db.VarChar(100)
+  parentId     String?    @map("parent_id") @db.VarChar(64)
+  orderIndex   Int        @default(0) @map("order_index")
+  isVisible    Boolean    @default(true) @map("is_visible")
+  openInNewTab Boolean    @default(false) @map("open_in_new_tab")
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+  parent       MenuItem?  @relation("MenuHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children     MenuItem[] @relation("MenuHierarchy")
+
+  @@index([parentId])
+  @@map("menu_items")
+}
+
+model MediaAsset {
+  id          String   @id @default(uuid()) @db.VarChar(64)
+  fileName    String   @map("file_name") @db.Text
+  storagePath String   @map("storage_path") @db.Text
+  publicUrl   String   @map("public_url") @db.Text
+  fileType    String   @map("file_type") @db.VarChar(100)
+  fileSizeKb  Int      @map("file_size_kb")
+  altText     String?  @map("alt_text") @db.Text
+  uploadedBy  String?  @map("uploaded_by") @db.VarChar(64)
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("media_assets")
+}
+
+model PageSection {
+  id          String   @id @default(uuid()) @db.VarChar(64)
+  sectionType String   @map("section_type") @db.VarChar(50)
+  orderIndex  Int      @default(0) @map("order_index")
+  isVisible   Boolean  @default(true) @map("is_visible")
+  config      Json
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("page_sections")
+}
+
+model AdminRole {
+  id          String            @id @default(uuid()) @db.VarChar(64)
+  roleName    String            @unique @map("role_name") @db.VarChar(100)
+  description String?           @db.Text
+  createdAt   DateTime          @default(now()) @map("created_at")
+  permissions AdminPermission[]
+  users       AdminUser[]
+
+  @@map("admin_roles")
+}
+
+model AdminPermission {
+  id        String    @id @default(uuid()) @db.VarChar(64)
+  roleId    String    @map("role_id") @db.VarChar(64)
+  resource  String    @db.VarChar(100)
+  action    String    @db.VarChar(20)
+  allowed   Boolean   @default(true)
+  createdAt DateTime  @default(now()) @map("created_at")
+  role      AdminRole @relation(fields: [roleId], references: [id], onDelete: Cascade)
+
+  @@unique([roleId, resource, action], name: "unique_role_resource_action")
+  @@map("admin_permissions")
+}
+
+model AdminUser {
+  id           String    @id @default(uuid()) @db.VarChar(64)
+  userId       String    @unique @map("user_id") @db.VarChar(64)
+  email        String    @unique @db.VarChar(191)
+  passwordHash String    @map("password_hash") @db.VarChar(255)
+  fullName     String    @map("full_name") @db.VarChar(255)
+  roleId       String    @map("role_id") @db.VarChar(64)
+  role         AdminRole @relation(fields: [roleId], references: [id], onDelete: Restrict)
+  createdAt    DateTime  @default(now()) @map("created_at")
+  updatedAt    DateTime  @updatedAt @map("updated_at")
+
+  @@map("admin_users")
+}
+
+model CustomFieldDefinition {
+  id          String   @id @default(uuid()) @db.VarChar(64)
+  tableName   String   @map("table_name") @db.VarChar(50)
+  fieldKey    String   @map("field_key") @db.VarChar(100)
+  label       String   @db.VarChar(255)
+  fieldType   String   @map("field_type") @db.VarChar(50)
+  options     Json?
+  orderIndex  Int      @default(0) @map("order_index")
+  isRequired  Boolean  @default(false) @map("is_required")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@unique([tableName, fieldKey], name: "unique_table_field_key")
+  @@map("custom_field_definitions")
+}
